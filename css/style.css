@@ -1,0 +1,249 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+}
+
+main {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px;
+  background-color: #d4e6f7;
+}
+
+#messageList {
+  margin: 16px 0;
+  padding: 12px;
+  overflow-y: auto;
+}
+
+input {
+  padding: 8px;
+}
+
+button {
+  padding: 8px 12px;
+}
+#chatScreen h1 {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+/*--------------------------------------------------------- 画面全体の背景 */
+body {
+  background-color: #ffffff;
+}
+
+/*--------------------------------------------------------- 入室画面 */
+#registerScreen {
+  min-height: 100vh;
+  padding: 15vh 8px 40px;
+}
+
+#registerScreen h1 {
+  text-align: center;
+  font-size: 36px;
+  margin-bottom: 60px;
+}
+
+
+
+
+/* 名前の入力欄 */
+#registerScreen label[for="userName"] {
+  display: block;
+  margin-bottom: 8px;
+}
+
+#userName {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 40px;
+  text-align: center;
+  font-size: 18px;
+}
+
+/* アイコンを横に並べる */
+.iconList {
+  display: flex;
+  gap: 10px;
+}
+
+.iconList label {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ラジオボタンは画面には見せず、画像を押して選べるようにする */
+.iconList input {
+  position: absolute;
+  opacity: 0;
+}
+
+/* 白い丸の中にアイコンを表示 */
+.iconList img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  padding: 20%;
+  background-color: white;
+  border: 3px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* 選択中のアイコンに青い枠をつける */
+.iconList input:checked + img {
+  border-color: #2363a3;
+}
+
+/* 入室ボタン */
+#registerButton {
+  display: block;
+  margin: 100px auto 0;
+  padding: 14px 40px;
+  border: none;
+  border-radius: 40px;
+  background-color: #2363a3;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/*--------------------------------------------------------- メッセージの見た目 */
+/* アイコンとメッセージを横に並べる */
+.messageItem {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 14px;
+  margin-bottom: 16px;
+}
+
+/* 名前と本文を、グリッドに直接配置できるようにする */
+.messageItem > div {
+  display: contents;
+}
+
+/* 名前は右上 */
+.messageItem span {
+  grid-column: 2;
+  grid-row: 1;
+  color: #717171;
+}
+
+/* アイコンは左下、吹き出しの縦中央 */
+.messageItem img {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: center;
+}
+
+/* メッセージの配置と吹き出しの見た目 */
+.messageItem p {
+  /* 配置 */
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: start;
+
+  /* 吹き出しの見た目 */
+  position: relative;
+  margin: 0;
+  padding: 12px 16px;
+  background-color: white;
+  border-radius: 20px;
+  overflow-wrap: anywhere;
+}
+
+/* アイコンを白い丸にする */
+.messageItem img {
+  width: 48px;
+  height: 48px;
+  padding: 8px;
+  object-fit: contain;
+  background-color: white;
+  border-radius: 50%;
+}
+
+/* 相手の吹き出し：左に三角 */
+.messageItem p::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -8px;
+  transform: translateY(-50%);
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-right: 10px solid white;
+}
+
+/* 自分の吹き出し：右に三角 */
+.messageItem.mine p::before {
+  left: auto;
+  right: -8px;
+  border-right: none;
+  border-left: 10px solid white;
+}
+
+/* 自分のメッセージは右寄せ */
+.messageItem.mine {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+/* 自分の吹き出しが横に広がりすぎないようにする */
+.messageItem.mine p {
+  max-width: calc(100% - 58px);
+}
+
+/* 自分のアイコンと名前は表示しない */
+.messageItem.mine img,
+.messageItem.mine span {
+  display: none;
+}
+
+/* 表示中のチャット画面 */
+#chatScreen:not([hidden]) {
+  height: calc(100dvh - 32px);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: minmax(0, 1fr) auto;
+  column-gap: 8px;
+}
+
+/* 見出しとメッセージ欄は横幅いっぱい */
+#chatScreen h1,
+#messageList {
+  grid-column: 1 / -1;
+}
+
+
+/*--------------------------------------------------------- メッセージ入力欄 */
+/* メッセージの入力欄 */
+#messageInput {
+  min-width: 0;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 30px;
+  background-color: white;
+  font-size: 16px;
+}
+
+/* 送信ボタン */
+#sendButton {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 30px;
+  background-color: #2363a3;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+

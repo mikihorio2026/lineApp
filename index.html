@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>チャットアプリ</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <main>
+    <!-- 登録画面 -->
+    <div id="registerScreen">
+      <h1>ざつだんのへや</h1>
+
+      <label for="userName">なまえ</label>
+      <input type="text" id="userName" placeholder="なまえを入力してね">
+
+      <p>アイコン</p>
+      <div class="iconList">
+        <label>
+          <input type="radio" name="icon" value="broccoli" checked>
+          <img src="img/broccoli.png" alt="ブロッコリー">
+        </label>
+        <label>
+          <input type="radio" name="icon" value="cheese">
+          <img src="img/cheese.png" alt="チーズ">
+        </label>
+        <label>
+          <input type="radio" name="icon" value="beef">
+          <img src="img/beef.png" alt="お肉">
+        </label>
+        <label>
+          <input type="radio" name="icon" value="mushroom">
+          <img src="img/mushroom.png" alt="きのこ">
+        </label>
+      </div>
+
+      <button id="registerButton">入室</button>
+    </div>
+
+    <!-- チャット画面 -->
+    <div id="chatScreen" hidden>
+
+      <!-- メッセージを表示する場所 -->
+      <div id="messageList"></div>
+
+      <!-- メッセージを入力する場所 -->
+      <input type="text" id="messageInput" placeholder="メッセージを入力">
+      <button id="sendButton">送信</button>
+    </div>
+  </main>
+
+  <script type="module" src="js/script.js"></script>
+</body>
+
+</html>
