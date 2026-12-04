@@ -13,6 +13,9 @@ main {
   padding: 16px;
   background-color: #d4e6f7;
 }
+#registerScreen p {
+  margin-bottom: 4px;
+}
 
 #messageList {
   margin: 16px 0;
@@ -64,6 +67,7 @@ body {
   border-radius: 40px;
   text-align: center;
   font-size: 18px;
+  margin-bottom: 24px;
 }
 
 /* アイコンを横に並べる */
