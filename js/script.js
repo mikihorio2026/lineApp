@@ -119,9 +119,22 @@ onSnapshot(messagesQuery, function (snapshot) {
         const p = document.createElement("p");
         p.textContent = message.text;
 
-        // 名前と本文を入れ物に入れる
+        // 日時を表示する要素を作る
+        const time = document.createElement("time");
+
+        // 日時が取得できているときに表示する
+        if (message.createdAt) {
+            const date = message.createdAt.toDate();
+
+            time.textContent = (date.getMonth() + 1) + "/" + date.getDate()
+                + " " + String(date.getHours()).padStart(2, "0")
+                + ":" + String(date.getMinutes()).padStart(2, "0");
+        }
+
+        // 名前と本文と時間を入れ物に入れる
         messageContent.appendChild(name);
         messageContent.appendChild(p);
+        messageContent.appendChild(time);
 
         // 入れ物の中にアイコンと文章を入れる
         messageItem.appendChild(img);
